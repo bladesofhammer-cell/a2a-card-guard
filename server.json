@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bladesofhammer-cell/a2a-card-guard",
+  "title": "A2A Card Guard",
+  "description": "Validate, security-scan (Unicode, bidi, homoglyphs, injection), sanitize, and migrate A2A cards.",
+  "version": "1.0.0",
+  "websiteUrl": "https://bladesofhammer-cell.github.io/",
+  "repository": {
+    "url": "https://github.com/bladesofhammer-cell/a2a-card-guard",
+    "source": "github",
+    "id": "1512089894"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "transport": "stdio",
+      "entrypoint": "python mcp_server.py",
+      "restApiUrl": "https://a2a-card-guard.onrender.com",
+      "openapiUrl": "https://a2a-card-guard.onrender.com/openapi.json",
+      "llmsTxtUrl": "https://a2a-card-guard.onrender.com/llms.txt",
+      "agentCardUrl": "https://a2a-card-guard.onrender.com/.well-known/agent-card.json",
+      "rapidapiUrl": "https://rapidapi.com/bladesofhammercell/api/a2a-card-guard",
+      "glamaUrl": "https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard",
+      "tools": [
+        "validate_agent_card",
+        "scan_agent_card",
+        "scan_text_unicode",
+        "migrate_agent_card",
+        "generate_agent_card"
+      ],
+      "distributionNote": "Run from source via stdio (`python mcp_server.py`) or call the hosted REST API. Add a PyPI/OCI package or /mcp Streamable HTTP endpoint before publishing to registry.modelcontextprotocol.io."
+    }
+  }
+}
