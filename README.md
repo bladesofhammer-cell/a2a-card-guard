@@ -40,3 +40,15 @@ Tools exposed: `validate_agent_card`, `scan_agent_card`, `scan_text_unicode`, `m
 ```bash
 python -m unittest discover -s . -v
 ```
+
+---
+
+## Discovery & Ecosystem Links
+
+- **Unified Hub (19 deterministic tools):** https://bladesofhammer-cell.github.io/
+- **Hosted API Docs:** https://a2a-card-guard.onrender.com/docs
+- **Glama MCP Server:** https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard
+- **RapidAPI (Free 100/mo):** https://rapidapi.com/bladesofhammercell/api/a2a-card-guard
+- **A2A v1.0 Agent Card:** https://a2a-card-guard.onrender.com/.well-known/agent-card.json
+- **a2acards.com Listing Request:** https://github.com/stliu/a2acards/issues/171
+- **Agent Trust Pulse (6h uptime & trust scores):** https://bladesofhammer-cell.github.io/benchmark/
