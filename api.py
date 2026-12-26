@@ -332,3 +332,71 @@ def agent_card_v03(request: Request) -> JSONResponse:
         "skills": _self_skills(base),
     }
     return JSONResponse(content=card)
+
+
+# --- A2A v1.0 HTTP+JSON Binding ---
+from fastapi import Body
+from a2a_protocol import (
+    a2a_error_response,
+    build_a2a_message_response,
+    extract_a2a_input,
+    task_not_found_response,
+)
+
+
+@app.post("/message:send")
+def a2a_message_send(body: dict[str, Any] = Body(...)) -> Any:
+    """A2A v1.0 HTTP+JSON SendMessage endpoint backed by A2A Card Guard."""
+    try:
+        skill, data, raw_text, context_id = extract_a2a_input(body)
+    except ValueError as exc:
+        return a2a_error_response(400, -32602, str(exc))
+
+    try:
+        _track("/message:send")
+        if skill == "validate-agent-card":
+            res = validate_agent_card(data.get("card", {}), version=str(data.get("version", "auto")))
+            _metrics["validations"] += 1
+            return build_a2a_message_response(res, f"Card valid={res['valid']} score={res['score']}/100.", context_id=context_id)
+        if skill == "migrate-agent-card":
+            res = migrate_agent_card(
+                data.get("card", {}),
+                target_version=str(data.get("target_version", "1.0")),
+                dual_compatible=bool(data.get("dual_compatible", False)),
+            )
+            _metrics["migrations"] += 1
+            return build_a2a_message_response(res, f"Migrated card to {res['target_version']}.", context_id=context_id)
+        if skill == "generate-agent-card":
+            res = generate_agent_card(
+                name=str(data.get("name", "")),
+                description=str(data.get("description", "")),
+                url=str(data.get("url", "")),
+                version=str(data.get("version", "1.0.0")),
+                mcp_tools=data.get("mcp_tools"),
+                openapi_spec=data.get("openapi_spec"),
+                auth_scheme=str(data.get("auth_scheme", "none")),
+                dual_compatible=bool(data.get("dual_compatible", False)),
+                protocol_binding=str(data.get("protocol_binding", "HTTP+JSON")),
+            )
+            _metrics["generations"] += 1
+            return build_a2a_message_response(res, "Generated compliant A2A Agent Card.", context_id=context_id)
+        if skill == "scan-agent-card" or "card" in data:
+            res = scan_agent_card(data.get("card", {}))
+            _metrics["scans"] += 1
+            _metrics["threats_detected"] += res["stats"]["finding_count"]
+            return build_a2a_message_response(res, f"Scanned card: safe={res['safe']} trust_score={res['trust_score']}.", context_id=context_id)
+        text = data.get("text") if isinstance(data.get("text"), str) else raw_text
+        if text:
+            res = scan_text(text)
+            _metrics["text_scans"] += 1
+            _metrics["threats_detected"] += res["stats"]["finding_count"]
+            return build_a2a_message_response(res, f"Scanned text: safe={res['safe']} trust_score={res['trust_score']}.", context_id=context_id)
+        return a2a_error_response(400, -32602, "Provide 'card' or 'text' in message parts.")
+    except ValueError as exc:
+        return a2a_error_response(400, -32602, str(exc))
+
+
+@app.get("/tasks/{task_id}")
+def a2a_get_task(task_id: str) -> Any:
+    """A2A v1.0 GetTask endpoint (stateless agent returns TaskNotFound -32001)."""
+    return task_not_found_response(task_id)
