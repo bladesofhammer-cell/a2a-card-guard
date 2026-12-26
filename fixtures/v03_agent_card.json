@@ -1,0 +1,21 @@
+{
+  "name": "Weather Helper Agent",
+  "description": "Legacy v0.3 A2A agent that returns weather forecasts.",
+  "url": "https://weather.example.com",
+  "protocolVersion": "0.3.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "authentication": {
+    "schemes": ["bearer"]
+  },
+  "skills": [
+    {
+      "id": "get-forecast",
+      "name": "Get Forecast",
+      "description": "Returns a 5-day forecast for a given city.",
+      "tags": ["weather", "forecast"]
+    }
+  ]
+}

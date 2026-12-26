@@ -1,0 +1,16 @@
+{
+  "name": "a2a-card-guard",
+  "version": "1.0.0",
+  "description": "Validate, security-scan (Unicode, bidi, homoglyphs, prompt injection), sanitize, migrate (v0.3 to v1.0), and generate A2A Agent Cards. Zero dependencies, zero LLM calls.",
+  "transport": "stdio",
+  "command": "python",
+  "args": ["mcp_server.py"],
+  "tools": [
+    "validate_agent_card",
+    "scan_agent_card",
+    "scan_text_unicode",
+    "migrate_agent_card",
+    "generate_agent_card"
+  ],
+  "tags": ["a2a", "agent-card", "security", "unicode", "prompt-injection", "homoglyph", "mcp"]
+}
